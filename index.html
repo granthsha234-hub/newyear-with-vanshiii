@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffb6c1);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Envelope */
+
+#cover{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+}
+
+.envelope{
+width:320px;
+height:220px;
+background:#ff7ea8;
+border-radius:12px;
+position:relative;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+cursor:pointer;
+transition:.4s;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:110px;
+background:#ff5c93;
+clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.bigheart{
+position:absolute;
+top:90px;
+left:50%;
+transform:translateX(-50%);
+font-size:70px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{
+transform:translateX(-50%) scale(1.15);
+}
+}
+
+.tap{
+margin-top:35px;
+font-size:22px;
+color:#b30047;
+font-weight:bold;
+}
+
+/* Letter */
+
+#letter{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(180deg,#fff0f6,#ffe4ec,#fff);
+padding:40px;
+overflow:auto;
+text-align:center;
+animation:fade 1.2s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+color:#ff0066;
+font-size:48px;
+margin-bottom:20px;
+}
+
+.message{
+max-width:900px;
+margin:auto;
+font-size:24px;
+line-height:1.9;
+color:#444;
+}
+
+.footer{
+margin-top:50px;
+font-size:36px;
+color:#ff0066;
+font-weight:bold;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 25px hotpink;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="cover">
+
+<div class="envelope" onclick="openLetter()">
+<div class="flap"></div>
+<div class="bigheart">💖</div>
+</div>
+
+<div class="tap">💌 Tap the Heart to Open Your Surprise 💌</div>
+
+</div>
+
+<div id="letter">
+
+<h1>🎉 Happy New Year, My Love! 🎉</h1>
+
+<div class="message">
+
+🌹 My Dearest Love, 🌹<br><br>
+
+As another beautiful year begins, my heart is filled with gratitude because I get to love someone as wonderful as you. ❤️🥹
+
+Thank you for being my biggest happiness, my safe place, my smile, and my favorite person. 💕✨
+
+Every laugh we've shared, every little conversation, every memory we've made together has become a precious treasure in my heart. 💖🌍
+
+I pray that this New Year fills your life with endless happiness, success, good health, peace, and countless reasons to smile. 🌸🎆🎁
+
+May every dream you have come true, and may I always be there to cheer you on through every step. 🌈💫
+
+Promise me that no matter what happens, we'll keep making beautiful memories together, keep laughing together, and keep loving each other a little more every single day. 🫶🏻❤️
+
+You are truly the most beautiful chapter of my life. 💝
+
+I Love You More Than Words Can Ever Express. 🥺❤️
+
+Wishing you a year full of love, hugs, kisses, happiness, adventures, blessings, and magical moments. 🌹💞✨🎊🎇
+
+Happy New Year, My Princess! 👑❤️
+
+Forever Yours... 💖
+
+</div>
+
+<div class="footer">
+❤️ Happy New Year 2027 ❤️
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+document.getElementById("cover").style.display="none";
+document.getElementById("letter").style.display="block";
+}
+
+function createHeart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["💖","💕","💗","💓","❤️","💘"][Math.floor(Math.random()*6)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*30)+"px";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
